@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Client Profile</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="client-profile.html">Profile</a>
+      <a href="messages.html">Messages</a>
+      <a href="login.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <!-- Client Info -->
+      <div class="profile-card">
+        <h2>Rahul</h2>
+        <p><b>Company:</b> ABC Corp</p>
+        <p><b>Email:</b> Rahulclient@example.com</p>
+        <p><b>Projects Posted:</b> 2</p>
+      </div>
+
+      <!-- Posted Projects -->
+      <div class="profile-card">
+        <h3>Posted Projects</h3>
+        <div class="project-container" id="postedProjects">
+
+          <div class="project-card">
+            <h3>Website Redesign</h3>
+            <p>Need a modern responsive design</p>
+            <button class="btn" onclick="viewApplicants('Website Redesign')">View Applicants</button>
+            <div class="applicant-container" id="applicants1"></div>
+          </div>
+
+          <div class="project-card">
+            <h3>Logo Design</h3>
+            <p>Branding for new product</p>
+            <button class="btn" onclick="viewApplicants('Logo Design')">View Applicants</button>
+            <div class="applicant-container" id="applicants2"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <h2>Chat with Freelancers</h2>
+      <div class="chat-box" id="chatBox">
+        <div class="message client">Hi, I’m interested in your project.</div>
+        <div class="message freelancer">Great! Let’s discuss the details.</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type message...">
+        <button class="btn" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Applicants data
+    const applicants = {
+      "Website Redesign": ["Alice", "Bob"],
+      "Logo Design": ["Charlie", "David"]
+    };
+
+    function viewApplicants(projectName) {
+      const containerId = projectName === "Website Redesign" ? "applicants1" : "applicants2";
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      applicants[projectName].forEach(name => {
+        const div = document.createElement("div");
+        div.className = "freelancer-card";
+        div.textContent = name;
+        container.appendChild(div);
+      });
+    }
+
+    // Chat functionality
+    const sendBtn = document.getElementById('sendBtn');
+    const input = document.getElementById('messageInput');
+    const chatBox = document.getElementById('chatBox');
+
+    sendBtn.addEventListener('click', () => {
+      if(input.value.trim() === '') return;
+
+      const msg = document.createElement('div');
+      msg.className = 'message client';
+      msg.textContent = input.value;
+      chatBox.appendChild(msg);
+
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+  </script>
+
+</body>
+</html>

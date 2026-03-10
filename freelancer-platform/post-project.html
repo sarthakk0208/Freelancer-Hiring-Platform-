@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Project</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="post-project-container">
+    <h2>Post a New Project</h2>
+    <form onsubmit="event.preventDefault(); postProject();">
+        <input type="text" id="projectTitle" placeholder="Project Title" required>
+        <br><br>
+        <textarea id="projectDesc" placeholder="Project Description" rows="5" required></textarea>
+        <br><br>
+        <input type="number" id="projectBudget" placeholder="Budget (₹)" required>
+        <br><br>
+        <select id="projectCategory" required>
+            <option disabled selected>Select Category</option>
+            <option>Web Development</option>
+            <option>Graphic Design</option>
+            <option>Content Writing</option>
+            <option>Digital Marketing</option>
+        </select>
+        <br><br>
+        <button class="btn" type="submit">Post Project</button>
+    </form>
+    <p id="confirmationMessage" style="color:green; display:none;">Project posted successfully!</p>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+function postProject() {
+    const title = document.getElementById('projectTitle').value;
+    const desc = document.getElementById('projectDesc').value;
+    const budget = document.getElementById('projectBudget').value;
+    const category = document.getElementById('projectCategory').value;
+
+    if(!title || !desc || !budget || !category) return;
+
+    // Example: Save project to local storage (you can later display in dashboard)
+    let projects = JSON.parse(localStorage.getItem('projects') || "[]");
+    projects.push({title, desc, budget, category});
+    localStorage.setItem('projects', JSON.stringify(projects));
+
+    // Confirmation message
+    const msg = document.getElementById('confirmationMessage');
+    msg.style.display = 'block';
+
+    // Clear form
+    document.getElementById('projectTitle').value = '';
+    document.getElementById('projectDesc').value = '';
+    document.getElementById('projectBudget').value = '';
+    document.getElementById('projectCategory').selectedIndex = 0;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Profile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Freelancer Profile</h1>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="freelancer-profile.html">Profile</a>
+    <a href="messages.html">Messages</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<div class="profile-section" style="padding:20px; display:flex; flex-direction:column; gap:20px; max-width:800px; margin:auto;">
+
+  <!-- Freelancer Info -->
+  <div class="profile-card" style="text-align:center;">
+    <img src="https://via.placeholder.com/120" class="profile-img" alt="Freelancer Image">
+    <h3>John Doe</h3>
+    <p><b>Skills:</b> HTML, CSS, JavaScript</p>
+    <p><b>Experience:</b> 3 Years</p>
+    <p><b>Hourly Rate:</b> ₹800/hr</p>
+    <button class="btn" onclick="hireFreelancer()">Hire Freelancer</button>
+  </div>
+
+  <!-- Freelancer Projects -->
+  <h3>My Projects</h3>
+  <div id="myProjects" class="project-container"></div>
+
+  <!-- Freelancer Reviews -->
+  <h3>Reviews</h3>
+  <div class="review-container" id="reviewList"></div>
+
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  // Temporary function to prevent errors
+  function hireFreelancer(){
+    alert("Hire request sent!");
+  }
+
+  // Optional: load projects/reviews dynamically if needed
+</script>
+
+</body>
+</html>

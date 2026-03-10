@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Details</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Your CSS remains the same */
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Project Details</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="browse-projects.html">Projects</a>
+    <a href="freelancer-profile.html">Profile</a>
+    <a href="messages.html">Messages</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Project Info -->
+  <div class="project-details">
+    <h3 id="projectTitle">Website Development</h3>
+    <p id="projectDescription">Build a responsive business website with modern design and functionality.</p>
+    <p class="price" id="projectBudget">Budget: $300</p>
+    <button class="btn" onclick="applyProject(document.getElementById('projectTitle').innerText)">
+      Apply for Project
+    </button>
+  </div>
+
+  <!-- Add Review -->
+  <div class="add-review">
+    <h3>Submit a Review</h3>
+    <label for="rating">Rating (1-5):</label>
+    <input type="number" id="rating" min="1" max="5" placeholder="Enter rating">
+    <br><br>
+    <label for="reviewText">Review:</label>
+    <textarea id="reviewText" placeholder="Write your review here"></textarea>
+    <br>
+    <button class="btn" onclick="submitReview()">Submit Review</button>
+  </div>
+
+  <!-- Reviews Display -->
+  <h2>Reviews</h2>
+  <div class="review-list" id="reviewList">
+    <div class="review-card">
+      <h4>Rahul Sharma</h4>
+      <div class="stars">★★★★☆</div>
+      <p>Great client! Payment was quick and communication was clear.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  // Optional: Pre-fill project details dynamically if using localStorage or query params
+  // Example: load project from localStorage (if coming from browse-projects)
+  const storedProjects = JSON.parse(localStorage.getItem('projects') || "[]");
+  if(storedProjects.length > 0) {
+    const proj = storedProjects[0]; // Example: just take the first project
+    document.getElementById('projectTitle').innerText = proj.title;
+    document.getElementById('projectDescription').innerText = proj.desc;
+    document.getElementById('projectBudget').innerText = "Budget: ₹" + proj.budget;
+  }
+</script>
+
+</body>
+</html>
